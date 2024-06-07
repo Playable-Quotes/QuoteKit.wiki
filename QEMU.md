@@ -5,7 +5,7 @@
 `frida -l script.js qemu-system-i386`
 
 # Hook the main loop
-```
+```js
 let main_loop_addr = DebugSymbol.fromName("main_loop_wait").address;
 Interceptor.attach(main_loop_addr, () => {
       ...
@@ -14,7 +14,7 @@ Interceptor.attach(main_loop_addr, () => {
 ```
 
 # Compute call rates
-```
+```js
 let count = 0
 let start = null;
 
@@ -34,7 +34,7 @@ Interceptor.attach(main_loop_addr, () => {
 ```
 
 # Get the main memory range
-```
+```js
 let mainMemoryRange = mainModule.base; // Get the base address of the main module
 let mainMemorySize = mainModule.size; // Get the size of the main module
 
