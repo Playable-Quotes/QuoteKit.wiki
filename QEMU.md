@@ -1,8 +1,8 @@
 # Launch the emulator
-`qemu-system-i386 -m 64M -hda software.qcow2 -monitor stdio #where software.qcow2 is a qcow2 file of the software`
+`$ qemu-system-i386 -m 64M -hda software.qcow2 -monitor stdio #where software.qcow2 is a qcow2 file of the software`
 
 # Attach Frida to the emulator
-`frida -l script.js qemu-system-i386`
+`$ frida -l script.js qemu-system-i386`
 
 # Hook the main loop
 ```js
