@@ -61,3 +61,13 @@ flat_image_t::lseek(long, int);
 flat_image_t::read(void*, unsigned long);
 flat_image_t::write(void const*, unsigned long);
 ```
+
+# Memory access tracking
+
+```javascript
+const bx_mem = Module.getExportByName("bochs", "bx_mem");
+const mem_size = bx_mem.add(8*9).readU64();
+const mem_base = bx_mem.add(8*11).readPointer();
+
+MemoryAccessMonitor.enable([{base:mem_base, size:mem_size}], ...
+```
