@@ -53,3 +53,11 @@ const bx_devices = Module.getExportByName("bochs", "bx_devices");
 const get_scancode = DebugSymbol.fromName("bx_devices_c::gen_scancode(unsigned int)").address
 const gen_scancode_wrapper = new NativeFunction(get_scancode, 'void', ['pointer', 'uint']);
 ```
+
+# Disk access tracking
+
+```
+flat_image_t::lseek(long, int);
+flat_image_t::read(void*, unsigned long);
+flat_image_t::write(void const*, unsigned long);
+```
