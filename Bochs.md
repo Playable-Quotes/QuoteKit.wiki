@@ -33,6 +33,17 @@ const save_state = new NativeFunction(
 // save_state(SIM, Memory.allocUtf8String("tmp-sr"))
 ```
 
+## Component sizes/times
+
+If attach minimal logging to save_sr_param, it goes to 3350ms.
+ - "hard_drive" takes 2860ms, 4.0GB
+ - "memory" takes 425ms, 128 MB
+ - "cpu0" takes 27ms (lots of small page table stuff), 408KB
+ - "vga" takes 25ms (big buffer), 16MB
+ - everything else is <1 ms, a bit over 256KB, mostly in IDE buffers
+
+If I skip hard_drive and memory, it goes to 60ms.
+
 **How much time/space does saving savestates cost?** Saving my alpine box takes about 3300ms baseline. 4.1GB (from Adam's 2023 notes on 2.5GHz Intel Core i7 MBP in 2023)
 
 # Snoop player inputs
