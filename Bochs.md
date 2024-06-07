@@ -33,6 +33,8 @@ const save_state = new NativeFunction(
 // save_state(SIM, Memory.allocUtf8String("tmp-sr"))
 ```
 
+**How much time/space does saving savestates cost?** Saving my alpine box takes about 3300ms baseline. 4.1GB (from Adam's 2023 notes on 2.5GHz Intel Core i7 MBP in 2023)
+
 # Snoop player inputs
 
 ```javascript
