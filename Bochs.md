@@ -1,1 +1,40 @@
-Welcome to the QuoteKit wiki!
+# Launching the emulator
+
+`$ bochs -q -f bochsrc.txt # where .txt is some config file`
+
+# Attach Frida to the emulator
+
+`$ frida -l script.js bochs`
+
+
+# Hook the main loop
+
+```javascript
+const handleAsyncEvent = Module.getExportByName("bochs","_ZN8BX_CPU_C16handleAsyncEventEv");
+```
+
+# Get main memory range
+
+```javascript
+const bx_mem = Module.getExportByName("bochs", "bx_mem");
+const mem_size = bx_mem.add(8*9).readU64();
+const mem_base = bx_mem.add(8*11).readPointer();
+```
+
+# Get a save state
+
+```javascript
+const SIM = Module.getExportByName("bochs", "SIM").readPointer();
+const save_state = new NativeFunction(
+        DebugSymbol.fromName("bx_real_sim_c::save_state(char const*)").address,
+        'bool', ['pointer'/* bx_real_sim_c* this */, 'pointer'/* const char *checkpoint_path */ ]);
+// save_state(SIM, Memory.allocUtf8String("tmp-sr"))
+```
+
+# Snoop player inputs
+
+```javascript
+const bx_devices = Module.getExportByName("bochs", "bx_devices");
+const get_scancode = DebugSymbol.fromName("bx_devices_c::gen_scancode(unsigned int)").address
+const gen_scancode_wrapper = new NativeFunction(get_scancode, 'void', ['pointer', 'uint']);
+```
