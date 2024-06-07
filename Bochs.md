@@ -13,6 +13,8 @@
 const handleAsyncEvent = Module.getExportByName("bochs","_ZN8BX_CPU_C16handleAsyncEventEv");
 ```
 
+**How fast does it run?** ~1266 Hz (on Adam's 4GHz M3 MBP)
+
 # Get main memory range
 
 ```javascript
