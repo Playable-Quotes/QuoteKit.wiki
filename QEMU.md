@@ -5,11 +5,13 @@
 `frida -l script.js qemu-system-i386`
 
 # Hook the main loop
-```let main_loop_addr = DebugSymbol.fromName("main_loop_wait").address;
+```
+let main_loop_addr = DebugSymbol.fromName("main_loop_wait").address;
 Interceptor.attach(main_loop_addr, () => {
       ...
     }
-})```
+})
+```
 
 # Compute call rates
 ```let count = 0
