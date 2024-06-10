@@ -1,3 +1,4 @@
+
 # How do we launch Retroarch and attach Frida to it?
 Find the current frida version with this command:
 
@@ -15,6 +16,8 @@ Now, launch RetroArch with the frida gadget injected:
 
 **[Frida INFO] Listening on 127.0.0.1 TCP port 27042**
 
+The RetroArch window will not display as frida has halted the app’s start up to give you a chance to attach frida first.
+
 In another terminal window, launch frida with the `“-R”` flag to have it connect to a remote process (using localhost:27024 as the default remote configuration).
 
 **$ frida -R Gadget**
@@ -26,6 +29,13 @@ The moment frida connects, RetroArch should finish launching!
 
 # How do we hook into the emulator's main loop?
 Intercept calls to [retro_run](https://github.com/snes9xgit/snes9x/blob/be53955553f973ad2d812e15f885d734eeb27936/libretro/libretro.cpp#L1818)
+
+```javascript
+const  funcAddr  =  DebugSymbol.fromName("retro_run").address;
+Interceptor.attach(funcAddr, function () {
+  ...
+});
+```
 
 
 # How fast (Hz) does the main loop typically run?
