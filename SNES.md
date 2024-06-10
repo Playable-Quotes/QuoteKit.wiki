@@ -1,3 +1,29 @@
+# How do we launch Retroarch and attach Frida to it?
+Find the current frida version with this command:
+
+**$ frida --version**
+**16.2.1**
+
+Next, download corresponding gadget from the compiled releases on the frida github project: [https://github.com/frida/frida/releases/](https://github.com/frida/frida/releases/) 
+
+We want the file that looks like this `“frida-gadget-{version}-macos-universal.dylib.xz”`. 
+Download and unzip this file to recover the .dylib file.
+
+Now, launch RetroArch with the frida gadget injected:
+
+**$ DYLD_INSERT_LIBRARIES=frida-gadget-16.2.1-macos-universal.dylib /Applications/RetroArch.app/Contents/MacOS/RetroArch -L snes9x_libretro /Users/adam/Downloads/Super\ Mario\ World\ \(USA\).sfc**
+
+**[Frida INFO] Listening on 127.0.0.1 TCP port 27042**
+
+In another terminal window, launch frida with the `“-R”` flag to have it connect to a remote process (using localhost:27024 as the default remote configuration).
+
+**$ frida -R Gadget**
+
+**…  
+. . . . Connected to Local Socket (id=socket)**
+
+The moment frida connects, RetroArch should finish launching!
+
 # How do we hook into the emulator's main loop?
 Intercept calls to [retro_run](https://github.com/snes9xgit/snes9x/blob/be53955553f973ad2d812e15f885d734eeb27936/libretro/libretro.cpp#L1818)
 
